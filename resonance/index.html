@@ -114,10 +114,10 @@ body:not(.started) #top a:not(:hover, :focus-visible) { opacity: .75; }
 #startSound:hover:enabled { border-color: var(--cream); background: #e2d6ba10; }
 #startMute { color: color-mix(in srgb, var(--cream) 65%, var(--grey)); }
 #startMute:hover:enabled { color: var(--cream); }
-#loading { margin: 0; color: var(--cream); letter-spacing: .18em; font-size: 11px; transition: opacity .5s ease, visibility .5s; }
-#loading span { animation: loading-pulse 1.8s ease-in-out infinite alternate; }
+#loading { margin: 0; color: var(--cream); opacity: 1; letter-spacing: .18em; font-size: clamp(11px, 1.1vw, 13px); font-variant-numeric: tabular-nums; transition: opacity .5s ease, visibility .5s; }
+#loading span { animation: loading-pulse 1.8s ease-in-out infinite; }
 #start.ready #loading { opacity: 0; visibility: hidden; pointer-events: none; }
-@keyframes loading-pulse { from { opacity: .65; } to { opacity: 1; } }
+@keyframes loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
 #error { max-width: 430px; margin: 0 20px; color: var(--cream); letter-spacing: .04em; font-size: 14px; }
 @media (max-aspect-ratio: 1/1) {
   #top { position: fixed; inset: 0 0 auto; width: 100%; grid-template: "back site" auto "brand quality" auto / 1fr auto; padding-top: max(10px, env(safe-area-inset-top)); }
@@ -208,7 +208,7 @@ body:not(.started) #top a:not(:hover, :focus-visible) { opacity: .75; }
         <button id="startSound" type="button" disabled>PLAY WITH SOUND</button>
         <button id="startMute" type="button" disabled>PLAY MUTED</button>
       </div>
-      <p id="loading" role="status"><span>LOADING 0%</span></p>
+      <p id="loading" role="status"><span>LOADING 00%</span></p>
     </div>
   </div>
   <p id="error" role="alert" hidden></p>
@@ -219,6 +219,19 @@ if (!navigator.gpu) {
   document.getElementById('error').textContent = 'WebGPU is unavailable. Open this demo in a current WebGPU-capable browser on a desktop or laptop.';
   document.getElementById('error').hidden = false;
   document.getElementById('startPrompt').hidden = true;
+} else {
+  const loading = document.querySelector('#loading span');
+  loading.dataset.live = '0';
+  function update(start) {
+    if (!loading.hasAttribute('data-live')) return;
+    const percent = Math.min(9, Math.floor(10 * (1 - Math.exp(-(performance.now() - start) / 1900))));
+    if (percent !== Number(loading.dataset.live)) {
+      loading.dataset.live = percent;
+      loading.textContent = 'LOADING 0' + percent + '%';
+    }
+    if (percent < 9) setTimeout(update, 200, start);
+  }
+  requestAnimationFrame(start => setTimeout(update, 250, start));
 }
 </script>
 <script type="module" src="./app.min.js"></script>
