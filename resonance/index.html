@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050606">
+<title>RESONANCE</title>
+<meta name="description" content="A real-time WebGPU film for a resonating plate, a million grains, and three pigments.">
+<link rel="canonical" href="https://yoshi-visuals.github.io/shorts/resonance/">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RESONANCE">
+<meta property="og:description" content="A real-time WebGPU film for a resonating plate, a million grains, and three pigments.">
+<meta property="og:url" content="https://yoshi-visuals.github.io/shorts/resonance/">
+<meta property="og:image" content="https://yoshi-visuals.github.io/shorts/resonance/ogp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pigment clouds rising above the resonance plate.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RESONANCE">
+<meta name="twitter:description" content="A real-time WebGPU film for a resonating plate, a million grains, and three pigments.">
+<meta name="twitter:image" content="https://yoshi-visuals.github.io/shorts/resonance/ogp.jpg">
+<style>
+:root { color-scheme: dark; --base: #050606; --cream: #e2d6ba; --grey: #7d7b74; --amber: #c4832b; --inset: clamp(12px, 2.2vw, 30px); --theater-width: min(100vw, 177.77778dvh); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--base); color: var(--cream); }
+body { display: grid; grid-template: 1fr auto 1fr / 1fr; place-items: center; height: 100dvh; font: 400 12px/1.4 system-ui, sans-serif; letter-spacing: .16em; user-select: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 1px solid var(--cream); outline-offset: 3px; }
+button:disabled { opacity: .33; cursor: default; }
+#theater, #top { grid-area: 2 / 1; width: var(--theater-width); }
+#theater { position: relative; aspect-ratio: 16 / 9; }
+#stage, #view { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage { overflow: hidden; background: var(--base); }
+#view { display: block; }
+.orbit #view { cursor: grab; touch-action: none; }
+.orbit #view:active { cursor: grabbing; }
+.ui, #top { padding-inline: var(--inset); transition: opacity .7s ease; text-shadow: 0 1px 8px var(--base), 0 1px 3px var(--base); }
+.ui { position: absolute; left: 0; right: 0; z-index: 2; }
+.idle :is(.ui, #top) { opacity: .12; }
+.idle :is(.ui, #top):is(:hover, :focus-within) { opacity: 1; }
+#theater[inert] > :is(.ui, #credit) { visibility: hidden; }
+#top {
+  --nav-gap: 12px;
+  position: relative;
+  z-index: 4;
+  align-self: start;
+  display: grid;
+  grid-template: "back sep brand . quality vsep site" auto / auto auto auto 1fr auto auto auto;
+  align-items: center;
+  column-gap: var(--nav-gap);
+  padding-top: max(7px, env(safe-area-inset-top));
+  padding-bottom: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#050606b5, transparent); }
+#top::before, #top :is(.sep, .brand, #quality, .vsep) { transition: opacity .5s ease, visibility .5s; }
+#top a, #quality button { padding-block: 6px; color: color-mix(in srgb, var(--cream) 72%, var(--grey)); pointer-events: auto; }
+#top a { display: inline-flex; align-items: center; text-decoration: none; transition: opacity .5s ease; }
+#top a:is(:hover, :focus-visible), #quality button:is(:hover:enabled, [aria-pressed="true"]) { color: var(--cream); }
+#back { grid-area: back; justify-self: start; }
+#top > .sep { grid-area: sep; }
+#top .sep { color: var(--grey); }
+#top .brand { grid-area: brand; font-weight: 600; letter-spacing: .29em; }
+#quality, #site { display: flex; align-items: center; justify-self: end; }
+#quality { grid-area: quality; gap: 6px; }
+#quality button { padding-inline: 2px; }
+#quality button:disabled { pointer-events: none; }
+.vsep { grid-area: vsep; width: 1px; height: 1em; background: var(--grey); opacity: .55; }
+#site { grid-area: site; gap: var(--nav-gap); }
+#site svg { width: 13px; height: 13px; fill: currentColor; }
+body:not(.started) #top::before,
+body:not(.started) #top :is(.sep, .brand, #quality, .vsep) { opacity: 0; visibility: hidden; pointer-events: none; }
+body:not(.started) #quality button { pointer-events: none; }
+body:not(.started) #top a:not(:hover, :focus-visible) { opacity: .75; }
+#controls { bottom: 0; padding-top: 28px; padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px)); background: linear-gradient(transparent, #050606eb); }
+#bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-inline: -7px; }
+.group { display: flex; align-items: center; white-space: nowrap; }
+#right { justify-self: end; }
+.control { position: relative; padding: 9px 7px; color: color-mix(in srgb, var(--cream) 72%, var(--grey)); }
+.control:hover, .control[aria-pressed="true"], #play { color: var(--cream); }
+.control[aria-pressed="true"]::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--amber); position: absolute; bottom: 3px; left: calc(50% - 1px); }
+#play { min-width: 60px; text-align: left; }
+#clock { padding-left: 5px; font: 11px/1 ui-monospace, monospace; letter-spacing: .06em; color: var(--cream); }
+.dot { color: var(--grey); }
+#credit { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 2; text-align: center; font-size: 8px; letter-spacing: .26em; color: var(--grey); opacity: .7; pointer-events: none; text-shadow: none; transition: opacity .7s ease; }
+.idle #credit { opacity: .25; }
+#timeline { --progress: 0%; width: 100%; height: 20px; display: block; cursor: pointer; appearance: none; background: transparent; margin: 0; touch-action: none; }
+#timeline::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--cream) var(--progress), #e2d6ba44 var(--progress)); }
+#timeline::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--cream) var(--progress), #e2d6ba44 var(--progress)); }
+#timeline::-webkit-slider-thumb { appearance: none; width: 8px; height: 8px; margin-top: -3px; border-radius: 50%; background: var(--amber); }
+#timeline::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--amber); }
+#wipe { position: absolute; inset-block: 0; left: 50%; }
+#wipeHandle { position: absolute; inset-block: 0; left: -20px; width: 40px; cursor: ew-resize; touch-action: none; }
+#wipeHandle::before { content: ""; position: absolute; inset-block: 0; left: 19.5px; width: 1px; background: var(--cream); }
+#wipeHandle::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 13px; height: 13px; border: 1px solid var(--cream); border-radius: 50%; background: #050606ac; }
+.wipeLabel { position: absolute; top: 50%; transform: translateY(-50%); background: #050606cc; padding: 6px 8px; font-size: 10px; }
+#wipeLeft { right: 25px; text-decoration: underline; text-underline-offset: 3px; }
+#wipeRight { left: 25px; pointer-events: none; }
+#wipe[data-edge="left"] #wipeLeft { left: 25px; right: auto; top: calc(50% - 25px); }
+#wipe[data-edge="right"] #wipeRight { right: 25px; left: auto; top: calc(50% - 25px); }
+#start { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; background: radial-gradient(ellipse at center, #05060661, #050606ed 85%); transition: opacity .65s ease; text-align: center; }
+#start.closing { opacity: 0; pointer-events: none; }
+#title { margin: 0; padding-left: .21em; font: 500 clamp(35px, 9.4vw, 116px)/1 "DIN Alternate", "Arial Narrow", system-ui, sans-serif; letter-spacing: .21em; }
+#startActions { display: grid; place-items: center; margin-top: clamp(16px, 5vh, 48px); }
+#startActions > * { grid-area: 1 / 1; }
+.startButtons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+#start.ready .startButtons { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.startButtons button { min-height: 44px; padding: 10px 19px; font-size: 11px; letter-spacing: .22em; }
+#startSound { border: 1px solid #e2d6ba99; }
+#startSound:hover:enabled { border-color: var(--cream); background: #e2d6ba10; }
+#startMute { color: color-mix(in srgb, var(--cream) 65%, var(--grey)); }
+#startMute:hover:enabled { color: var(--cream); }
+#loading { margin: 0; color: var(--cream); letter-spacing: .18em; font-size: 11px; transition: opacity .5s ease, visibility .5s; }
+#loading span { animation: loading-pulse 1.8s ease-in-out infinite alternate; }
+#start.ready #loading { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes loading-pulse { from { opacity: .65; } to { opacity: 1; } }
+#error { max-width: 430px; margin: 0 20px; color: var(--cream); letter-spacing: .04em; font-size: 14px; }
+@media (max-aspect-ratio: 1/1) {
+  #top { position: fixed; inset: 0 0 auto; width: 100%; grid-template: "back site" auto "brand quality" auto / 1fr auto; padding-top: max(10px, env(safe-area-inset-top)); }
+  #top > :is(.sep, .vsep) { display: none; }
+  #controls { top: 100%; bottom: auto; background: none; padding-top: 8px; padding-bottom: 0; }
+  #bar { grid-template: "left right" auto "modes modes" auto / 1fr auto; row-gap: 2px; }
+  #left { grid-area: left; }
+  #modes { grid-area: modes; justify-self: center; }
+  #right { grid-area: right; }
+  #credit { bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+/* A 16:9 theater also gets narrower as the viewport gets shorter. */
+@media (max-width: 760px), (max-height: 427px) {
+  #top { --nav-gap: 8px; font-size: 11px; letter-spacing: .09em; }
+  #quality { gap: 4px; }
+}
+@media (aspect-ratio > 1/1) and ((width < 560px) or (height < 315px)) {
+  #top { grid-template: "back sep brand . site" auto "back sep brand . quality" auto / auto auto auto 1fr auto; }
+  #top .vsep { display: none; }
+}
+@media (max-height: 500px) and (aspect-ratio > 1/1) {
+  #controls { padding-top: 12px; padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px)); }
+  .control { padding-inline: 5px; }
+  #bar { margin-inline: -5px; }
+  #credit { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  #loading span { animation: none; }
+}
+</style>
+</head>
+<body>
+<main id="theater" inert>
+  <div id="stage">
+    <canvas id="view" width="1920" height="1080" aria-label="RESONANCE real-time render"></canvas>
+    <div id="wipe" hidden>
+      <div id="wipeHandle" role="slider" tabindex="0" aria-label="Split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+      <button id="wipeLeft" class="wipeLabel" type="button" aria-label="Switch left view between WIRE and CLAY">WIRE</button>
+      <span id="wipeRight" class="wipeLabel">FINAL</span>
+    </div>
+  </div>
+  <div id="controls" class="ui">
+    <input id="timeline" type="range" min="0" max="903" value="0" step="1" aria-label="Timeline">
+    <div id="bar">
+      <div id="left" class="group">
+        <button id="play" class="control" type="button">PLAY</button>
+        <output id="clock" for="timeline">00:00 / 00:38</output>
+      </div>
+      <div id="modes" class="group" role="group" aria-label="View mode">
+        <button class="control" type="button" data-mode="0" aria-pressed="true">FINAL</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-mode="1" aria-pressed="false">CLAY</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-mode="2" aria-pressed="false">WIRE</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-mode="3" aria-pressed="false">SPLIT</button>
+      </div>
+      <div id="right" class="group">
+        <button id="reset" class="control" type="button" hidden>RESET</button>
+        <button id="orbit" class="control" type="button" aria-pressed="false">ORBIT</button><span class="dot" aria-hidden="true">·</span>
+        <button id="sound" class="control" type="button" aria-label="Sound" aria-pressed="true">SOUND</button>
+      </div>
+    </div>
+  </div>
+  <div id="credit">MUSIC: GEMINI</div>
+</main>
+<header id="top">
+  <a id="back" href="../">‹ SHORTS</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span class="brand">RESONANCE</span>
+  <div id="quality" role="group" aria-label="Render quality">
+    <button type="button" data-q="lite" disabled>LITE</button>
+    <span class="sep" aria-hidden="true">/</span>
+    <button type="button" data-q="high" disabled>HIGH</button>
+  </div>
+  <span class="vsep" aria-hidden="true"></span>
+  <nav id="site" aria-label="External links">
+    <a href="https://github.com/yoshi-visuals" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    <a href="https://github.com/yoshi-visuals/shorts/tree/main/resonance" target="_blank" rel="noopener noreferrer">REPOSITORY</a>
+    <a href="https://x.com/yoshi_visuals" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"/></svg>
+    </a>
+  </nav>
+</header>
+<section id="start" aria-labelledby="title">
+  <div id="startPrompt">
+    <h1 id="title">RESONANCE</h1>
+    <div id="startActions">
+      <div class="startButtons">
+        <button id="startSound" type="button" disabled>PLAY WITH SOUND</button>
+        <button id="startMute" type="button" disabled>PLAY MUTED</button>
+      </div>
+      <p id="loading" role="status"><span>LOADING 0%</span></p>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+</section>
+<noscript>This demo requires JavaScript and a current browser with WebGPU support.</noscript>
+<script>
+if (!navigator.gpu) {
+  document.getElementById('error').textContent = 'WebGPU is unavailable. Open this demo in a current WebGPU-capable browser on a desktop or laptop.';
+  document.getElementById('error').hidden = false;
+  document.getElementById('startPrompt').hidden = true;
+}
+</script>
+<script type="module" src="./app.min.js"></script>
+</body>
+</html>

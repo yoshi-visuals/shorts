@@ -1,0 +1,99 @@
+[![YOSHI / SHORTS](ogp.jpg)](https://yoshi-visuals.github.io/shorts/)
+
+# YOSHI / SHORTS
+
+**Live Gallery — https://yoshi-visuals.github.io/shorts/**
+
+A collection of short 3D films rendered in real time in the browser with Three.js (WebGL 2 / WebGPU).
+Nothing is pre-recorded video, and no generative video AI is used: every frame is drawn live on your GPU.
+
+The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geode, where each work is sealed inside a crystal monolith that sinks out of the haze.
+
+## Works
+
+| No. | Title | Renderer | Length | Live Demo | Folder |
+| --- | --- | --- | --- | --- | --- |
+| 02 | **RESONANCE** | WebGPU (PC) | 00:38 | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [Open](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+
+## Controls
+
+| Action | Input |
+| --- | --- |
+| Orbit 360° | Drag |
+| Zoom | Wheel / pinch |
+| Pan | Right-drag / Shift + drag / two fingers |
+| Back to the opening view | Double-click outside the monolith, or `YOSHI / SHORTS` (top left) |
+| Open the work | Tap the monolith, or `ENTER` |
+| Switch works | `<` / `>` arrows (bottom center), or `INDEX` |
+| All works | `INDEX` |
+| Keyboard | Standard `Tab` / `Enter` |
+
+## Local Preview
+
+Serve this folder with any static server and open it in a browser:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000/`.
+
+## Credits & License
+
+- Author: [Yoshi](https://github.com/yoshi-visuals)
+- X: [@yoshi_visuals](https://x.com/yoshi_visuals)
+- [Three.js](https://threejs.org/) — MIT License (see [`vendor/three/LICENSE`](./vendor/three/LICENSE))
+
+© Yoshi. All Rights Reserved.
+You are welcome to view and try the works in your browser. Redistribution, reposting, modified republication and commercial use are not permitted.
+
+---
+
+## 日本語
+
+**ライブギャラリー — https://yoshi-visuals.github.io/shorts/**
+
+ブラウザ上で Three.js（WebGL 2 / WebGPU）によりリアルタイム描画される、短編 3D 映像の作品集です。
+録画した動画や動画生成 AI は使っておらず、すべてのフレームがその場で GPU によって描かれています。
+
+トップページ自体も、無色透明の天然水晶の晶洞を WebGL 2 でリアルタイム描画した空間です。各作品は霞の中から降りてくる水晶のモノリスに封入されています。
+
+### 作品
+
+| No. | タイトル | 描画 | 尺 | ライブデモ | フォルダ |
+| --- | --- | --- | --- | --- | --- |
+| 02 | **RESONANCE** | WebGPU（PC） | 00:38 | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [開く](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+
+### 操作
+
+| 操作 | 入力 |
+| --- | --- |
+| 360° オービット | ドラッグ |
+| ズーム | ホイール／ピンチ |
+| パン | 右ドラッグ／Shift＋ドラッグ／2 本指 |
+| 初期視点に戻る | モノリス外をダブルクリック、または左上の `YOSHI / SHORTS` |
+| 作品へ | モノリスをタップ、または `ENTER` |
+| 作品の切替 | 下部中央の左右の矢印、または `INDEX` |
+| 全作品一覧 | `INDEX` |
+| キーボード | 標準の `Tab` / `Enter` |
+
+### ローカルでの確認
+
+このフォルダを任意の静的サーバーで配信し、ブラウザで開いてください。
+
+```bash
+python3 -m http.server 8000
+```
+
+`http://localhost:8000/` にアクセスすると確認できます。
+
+### クレジットとライセンス
+
+- 制作：[Yoshi](https://github.com/yoshi-visuals)
+- X: [@yoshi_visuals](https://x.com/yoshi_visuals)
+- [Three.js](https://threejs.org/) — MIT License（[`vendor/three/LICENSE`](./vendor/three/LICENSE)）
+
+© Yoshi. All Rights Reserved.
+ブラウザでの閲覧・試用はご自由にどうぞ。再配布・転載・改変しての再公開・商用利用は禁止します。
