@@ -21,6 +21,8 @@
   <meta name="twitter:description" content="Short 3D films rendered live in the browser with Three.js. Each work is sealed inside a colorless quartz monolith, drifting through a real-time crystal geode.">
   <meta name="twitter:image" content="https://yoshi-visuals.github.io/shorts/ogp.jpg">
   <link rel="icon" href="data:,">
+  <!-- the first work's image (WORKS[0] in src/works.js): fetched alongside app.min.js, never after it -->
+  <link rel="preload" as="image" href="./resonance/ogp.jpg" fetchpriority="high">
   <style>
     /* No frames, no glass, no color: white type in fine weights, a lot of black.
        Sizes follow the viewport width (clamp) from a laptop up to a large monitor;
@@ -65,17 +67,18 @@
     }
     #intro[hidden] { display: none; }
     #intro p { margin: 0; text-transform: uppercase; transition: opacity 0.9s ease, filter 0.9s ease, letter-spacing 1.2s var(--ui-ease); }
+    /* the title and the count are both there, sharp, from the first paint (no delay, no fade-in) */
     .intro-title {
       font-size: var(--ui-fs-intro); font-weight: 300; letter-spacing: 0.62em; padding-left: 0.62em;
       color: rgba(255, 255, 255, 0.92);
-      animation: ui-rise 1.1s var(--ui-ease) both;
     }
     #intro .intro-count {
       margin-top: calc(var(--ui-fs-intro) * 1.6);
       font-size: var(--ui-fs-count); font-weight: 400; letter-spacing: 0.42em; padding-left: 0.42em;
-      font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.62);
-      animation: ui-rise 1.1s 0.25s var(--ui-ease) both;
+      font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.85);
     }
+    /* while loading (the script still on its way included) the count breathes, slowly */
+    #intro:not(.is-dissolving):not(.is-failed) .intro-count { animation: ui-breathe 2.4s ease-in-out infinite; }
     #intro.is-dissolving p { opacity: 0; filter: blur(2px); letter-spacing: 0.72em; }
     #intro.is-lifting { background-color: rgba(0, 0, 0, 0); pointer-events: none; }
 
@@ -242,7 +245,7 @@
     .ui-preview.is-on img { transform: none; }
     @media (max-width: 899px), (hover: none) { .ui-preview { display: none; } }
 
-    @keyframes ui-rise { from { opacity: 0; transform: translateY(4px); } }
+    @keyframes ui-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
     @keyframes ui-in { from { opacity: 0; transform: translateY(5px); } }
     @keyframes ui-out { to { opacity: 0; transform: translateY(-4px); } }
 
@@ -280,6 +283,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .ui-work-info.is-in, .ui-work-info.is-out { animation-duration: 0.01s; }
+      #intro:not(.is-dissolving):not(.is-failed) .intro-count { animation: none; }
     }
   </style>
 </head>
@@ -291,6 +295,19 @@
     <p class="intro-title">YOSHI / SHORTS</p>
     <p class="intro-count" data-count>LOADING 00%</p>
   </div>
+  <script>
+    // while app.min.js is on its way the count creeps (slower and slower, never past 9);
+    // Intro.js takes over from the number shown (data-live)
+    (function () {
+      var root = document.getElementById('intro'), count = root.querySelector('[data-count]'), t0 = performance.now();
+      (function tick(now) {
+        if ('live' in root.dataset) return;
+        var n = Math.floor(10 * (1 - Math.exp(-(now - t0) / 4000)));
+        count.textContent = 'LOADING 0' + Math.min(9, Math.max(0, n)) + '%';
+        requestAnimationFrame(tick);
+      })(t0);
+    })();
+  </script>
   <script src="./app.min.js" defer></script>
 </body>
 </html>

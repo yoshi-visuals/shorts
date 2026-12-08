@@ -25,9 +25,9 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | Pan | Right-drag / Shift + drag / two fingers |
 | Back to the opening view | Double-click outside the monolith, or `YOSHI / SHORTS` (top left) |
 | Open the work | Tap the monolith, or `ENTER` |
-| Switch works | `<` / `>` arrows (bottom center), or `INDEX` |
+| Switch works | `<` / `>` arrows (bottom center), `←` / `→` (or `<` / `>`) keys, or `INDEX` |
 | All works | `INDEX` |
-| Keyboard | Standard `Tab` / `Enter` |
+| Keyboard | `←` / `→` (or `<` / `>`) previous / next work; standard `Tab` / `Enter` |
 
 ## Local Preview
 
@@ -75,9 +75,9 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | パン | 右ドラッグ／Shift＋ドラッグ／2 本指 |
 | 初期視点に戻る | モノリス外をダブルクリック、または左上の `YOSHI / SHORTS` |
 | 作品へ | モノリスをタップ、または `ENTER` |
-| 作品の切替 | 下部中央の左右の矢印、または `INDEX` |
+| 作品の切替 | 下部中央の左右の矢印、`←` / `→`（`<` / `>`）キー、または `INDEX` |
 | 全作品一覧 | `INDEX` |
-| キーボード | 標準の `Tab` / `Enter` |
+| キーボード | `←` / `→`（`<` / `>`）で前後の作品へ、標準の `Tab` / `Enter` |
 
 ### ローカルでの確認
 
