@@ -13,6 +13,7 @@
   <meta property="og:description" content="Short 3D films rendered live in the browser with Three.js. Each work is sealed inside a colorless quartz monolith, drifting through a real-time crystal geode.">
   <meta property="og:url" content="https://yoshi-visuals.github.io/shorts/">
   <meta property="og:image" content="https://yoshi-visuals.github.io/shorts/ogp.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A colorless quartz monolith with the latest work sealed inside, resting in a dark crystal geode.">
@@ -286,6 +287,13 @@
       #intro:not(.is-dissolving):not(.is-failed) .intro-count { animation: none; }
     }
   </style>
+  <noscript>
+    <style>
+      /* JavaScript off: the count gives way to one quiet line, in the same place */
+      #intro [data-count] { display: none; }
+      #intro .intro-noscript { animation: none !important; letter-spacing: 0.24em; padding: 0 24px; text-align: center; line-height: 2; color: rgba(255, 255, 255, 0.6); }
+    </style>
+  </noscript>
 </head>
 <body>
   <canvas id="stage" aria-label="A geode of colorless crystals. Drag to orbit, scroll or pinch to zoom; the monolith holds the current work."></canvas>
@@ -294,6 +302,7 @@
   <div id="intro" role="status">
     <p class="intro-title">YOSHI / SHORTS</p>
     <p class="intro-count" data-count>LOADING 00%</p>
+    <noscript><p class="intro-count intro-noscript">This page requires JavaScript and a browser with WebGL 2.</p></noscript>
   </div>
   <script>
     // while app.min.js is on its way the count creeps (slower and slower, never past 9);

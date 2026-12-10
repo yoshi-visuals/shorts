@@ -29,23 +29,13 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | All works | `INDEX` |
 | Keyboard | `←` / `→` (or `<` / `>`) previous / next work; standard `Tab` / `Enter` |
 
-## Local Preview
-
-Serve this folder with any static server and open it in a browser:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000/`.
-
 ## Credits & License
 
 - Author: [Yoshi](https://github.com/yoshi-visuals)
 - X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - [Three.js](https://threejs.org/) — MIT License (see [`vendor/three/LICENSE`](./vendor/three/LICENSE))
 
-© Yoshi. All Rights Reserved.
+Code and visuals: © Yoshi. All Rights Reserved.
 You are welcome to view and try the works in your browser. Redistribution, reposting, modified republication and commercial use are not permitted.
 
 ---
@@ -79,21 +69,11 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | 全作品一覧 | `INDEX` |
 | キーボード | `←` / `→`（`<` / `>`）で前後の作品へ、標準の `Tab` / `Enter` |
 
-### ローカルでの確認
-
-このフォルダを任意の静的サーバーで配信し、ブラウザで開いてください。
-
-```bash
-python3 -m http.server 8000
-```
-
-`http://localhost:8000/` にアクセスすると確認できます。
-
 ### クレジットとライセンス
 
 - 制作：[Yoshi](https://github.com/yoshi-visuals)
 - X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - [Three.js](https://threejs.org/) — MIT License（[`vendor/three/LICENSE`](./vendor/three/LICENSE)）
 
-© Yoshi. All Rights Reserved.
+コード・映像：© Yoshi. All Rights Reserved.
 ブラウザでの閲覧・試用はご自由にどうぞ。再配布・転載・改変しての再公開・商用利用は禁止します。
