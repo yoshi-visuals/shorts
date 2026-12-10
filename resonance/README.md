@@ -29,34 +29,16 @@ Keyboard: Space play / pause, ← / → 2 s, 1–4 views, O orbit, M sound, S ha
 
 - A current browser with WebGPU support (Chrome, Safari, Edge, Firefox)
 - A desktop or laptop with a capable GPU is recommended for the 1080p, one-million-grain real-time simulation
-- No external servers or APIs: everything is in this folder
 
-## Files
+## Credits & License
 
-```
-index.html          page, UI and social-preview tags
-app.min.js          the whole demo in one minified file (includes three.js)
-audio_cues.json     music timing data
-assets/             music (MP3)
-ogp.jpg             social-preview image (1200 x 630)
-vendor/three/       three.js LICENSE (MIT)
-.nojekyll           lets GitHub Pages serve the files as they are
-```
-
-To try it locally, serve this folder with any static web server (for example `python3 -m http.server`).
-Opening `index.html` directly from disk (file://) does not work.
-
-## Credits
-
-- RESONANCE — Real-time Three.js / WebGPU Demo
+- Author: [Yoshi](https://github.com/yoshi-visuals)
+- X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - Music: Gemini
-- 3D rendering: [three.js](https://threejs.org/), MIT License (see `vendor/three/LICENSE`)
+- [Three.js](https://threejs.org/) — MIT License (see [`vendor/three/LICENSE`](./vendor/three/LICENSE))
 
-## License
-
-**All Rights Reserved.** The code, images and audio in this repository are published for viewing
-and for trying the interactive demo on this page only. Redistribution, reposting, publishing modified
-versions and commercial use are not permitted. three.js is included under its own MIT License.
+Code and visuals: © Yoshi. All Rights Reserved.
+You are welcome to view and try the interactive demo in your browser. Redistribution, reposting, modified republication and commercial use are not permitted.
 
 ---
 
@@ -72,5 +54,5 @@ Three.js / WebGPU がその場で描いているリアルタイムデモです�
 - **上部バー：** ‹ SHORTS（SHORTS トップ）/ GITHUB（作者プロフィール）/ REPOSITORY（RESONANCE の公開フォルダ）/ X（作者プロフィール）
 - **動作環境：** WebGPU 対応の最新ブラウザ必須（1080p・100万粒のリアルタイム計算のため PC 推奨。初期計算の完了後に再生ボタンが表示されます）
 - **音楽：** Gemini
-- **Three.js：** MIT License（`vendor/three/LICENSE`）
-- **ご利用について：** All Rights Reserved。閲覧と、このページで試して楽しむためだけに公開しています。再配布・転載・改変しての再公開・商用利用はご遠慮ください。
+- **Three.js：** MIT License（[`vendor/three/LICENSE`](./vendor/three/LICENSE)）
+- **ご利用について：** コード・映像は © Yoshi. All Rights Reserved. ブラウザでの閲覧・試用はご自由にどうぞ。再配布・転載・改変しての再公開・商用利用はご遠慮ください。
