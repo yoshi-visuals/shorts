@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://yoshi-visuals.github.io/shorts/ogp.jpg">
   <link rel="icon" href="data:,">
   <!-- the first work's image (WORKS[0] in src/works.js): fetched alongside app.min.js, never after it -->
-  <link rel="preload" as="image" href="./bayside-1987/ogp.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./bayside-1987-hybrid/ogp.jpg" fetchpriority="high">
   <style>
     /* No frames, no glass, no color: white type in fine weights, a lot of black.
        Sizes follow the viewport width (clamp) from a laptop up to a large monitor;
@@ -135,11 +135,11 @@
       filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
     }
 
-    /* bottom centre: the arrows sit just outside a title-wide column, not at the far ends */
+    /* bottom centre: the arrows sit just outside a column as wide as the longest title (19 letters), not at the far ends */
     .ui-work {
       left: 50%; bottom: calc(clamp(30px, 2.6vw, 48px) + env(safe-area-inset-bottom, 0px));
-      max-width: calc(100vw - 24px); transform: translateX(-50%);
-      display: grid; grid-template-columns: var(--ui-arrow-w) minmax(0, calc(var(--ui-fs-title) * 13.5)) var(--ui-arrow-w);
+      width: max-content; max-width: calc(100vw - 24px); transform: translateX(-50%);
+      display: grid; grid-template-columns: var(--ui-arrow-w) minmax(0, calc(var(--ui-fs-title) * 20.5)) var(--ui-arrow-w);
       align-items: center; justify-items: center; text-align: center;
     }
     /* legibility over the white floor: a soft, edgeless shade (no panel) */
@@ -150,7 +150,7 @@
     }
     .ui-home, .ui-nav { text-shadow: var(--ui-shade); }
     .ui-work-stage { grid-column: 2; grid-row: 1; display: grid; width: 100%; }
-    .ui-work-info { grid-area: 1 / 1; }
+    .ui-work-info { grid-area: 1 / 1; min-width: 0; }
     .ui-work-info p, .ui-work-info h2 { margin: 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ui-work-no { font-size: var(--ui-fs-no); font-weight: 400; letter-spacing: 0.34em; padding-left: 0.34em; color: rgba(255, 255, 255, 0.8); font-variant-numeric: tabular-nums; }
     .ui-work-info .ui-work-title {
@@ -275,7 +275,8 @@
       .ui-nav .ui-link--icon { --ui-icon-pad: 12px; padding: 9px var(--ui-icon-pad); margin: -3px calc(-1 * var(--ui-icon-pad)); }
       .ui-hud .ui-link--icon:focus-visible { outline-offset: 0; }
       .ui-work { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); grid-template-columns: var(--ui-arrow-w) 1fr var(--ui-arrow-w); }
-      .ui-work-info .ui-work-title { margin-top: 13px; letter-spacing: 0.4em; padding-left: 0.4em; }
+      /* the longest title (19 letters, 17.1em) stays whole between the arrows down to 360px */
+      .ui-work-info .ui-work-title { margin-top: 13px; font-size: min(var(--ui-fs-title), calc((100vw - 24px - 2 * var(--ui-arrow-w)) / 17.6)); letter-spacing: 0.34em; padding-left: 0.34em; }
       .ui-work-info .ui-work-meta { margin-top: 11px; }
       .ui-enter { margin-top: 12px; }
       .ui-hint { margin-bottom: 30px; }
@@ -317,6 +318,6 @@
       })(t0);
     })();
   </script>
-  <script src="./app.min.js?v=76d0a485" defer></script>
+  <script src="./app.min.js?v=e29ba4e1" defer></script>
 </body>
 </html>

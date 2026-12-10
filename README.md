@@ -13,9 +13,10 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 
 | No. | Title | Renderer | Length | Live Demo | Folder |
 | --- | --- | --- | --- | --- | --- |
-| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
-| 02 | **RESONANCE** | WebGPU (PC) | 00:38 | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
 | 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [Open](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+| 02 | **RESONANCE** | WebGPU (PC) | 00:38 | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
+| 04 | **BAYSIDE 1987 HYBRID** | WebGL 2 | 00:57 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 
 ## Controls
 
@@ -54,9 +55,10 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 
 | No. | タイトル | 描画 | 尺 | ライブデモ | フォルダ |
 | --- | --- | --- | --- | --- | --- |
-| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
-| 02 | **RESONANCE** | WebGPU（PC） | 00:38 | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
 | 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [開く](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+| 02 | **RESONANCE** | WebGPU（PC） | 00:38 | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
+| 04 | **BAYSIDE 1987 HYBRID** | WebGL 2 | 00:57 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 
 ### 操作
 

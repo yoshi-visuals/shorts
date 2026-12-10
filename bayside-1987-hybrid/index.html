@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050606">
+<title>BAYSIDE 1987 HYBRID</title>
+<meta name="description" content="A 57-second real-time short blending photorealism and 1980s cel-anime, rendered live in your browser with Three.js / WebGL 2.">
+<link rel="canonical" href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOSHI / SHORTS">
+<meta property="og:title" content="BAYSIDE 1987 HYBRID">
+<meta property="og:description" content="A 57-second real-time short blending photorealism and 1980s cel-anime, rendered live in your browser with Three.js / WebGL 2.">
+<meta property="og:url" content="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/">
+<meta property="og:image" content="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/ogp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cel-anime train crossing a viaduct over a photoreal night bay, with a full moon, an illuminated Ferris wheel, a cable-stayed bridge and the city skyline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BAYSIDE 1987 HYBRID">
+<meta name="twitter:description" content="A 57-second real-time short blending photorealism and 1980s cel-anime, rendered live in your browser with Three.js / WebGL 2.">
+<meta name="twitter:image" content="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/ogp.jpg">
+<noscript><style>#loading { display: none; }</style></noscript>
+<style>
+:root {
+  color-scheme: dark;
+  --base: #050606; --cream: #e2d6ba; --grey: #7d7b74; --amber: #c4832b;
+  --soft: color-mix(in srgb, var(--cream) 72%, var(--grey));
+  --title: "DIN Condensed", "DIN Alternate", "Bahnschrift", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --inset: clamp(12px, 2.2vw, 30px);
+  --theater-width: min(100vw, 177.77778dvh);
+}
+@supports not (height: 1dvh) { :root { --theater-width: min(100vw, 177.77778vh); } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--base); color: var(--cream); }
+body { display: grid; grid-template: 1fr auto 1fr / 1fr; place-items: center; height: 100vh; height: 100dvh;
+  font: 400 12px/1.4 system-ui, sans-serif; letter-spacing: .16em; user-select: none; -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; text-transform: uppercase; white-space: nowrap; }
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--cream); outline-offset: 3px; }
+button:disabled { opacity: .33; cursor: default; }
+
+/* ---- 16:9 シアター(#050606 の中央。不透明パネル・枠付きボタンなし)------------------------------- */
+#theater, #top { grid-area: 2 / 1; width: var(--theater-width); }
+#theater { position: relative; aspect-ratio: 16 / 9; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--base); touch-action: none; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; }
+.orbit #stage canvas { cursor: grab; }
+.orbit #stage canvas:active { cursor: grabbing; }
+body.idle:not(.orbit):not(.split) #stage canvas { cursor: none; }
+/* ?debug のときだけ app.js が作る計測表示(映像の左上・上部バーの下) */
+#hud { position: absolute; left: 10px; top: 54px; z-index: 1; pointer-events: none; white-space: pre; font: 10px/1.5 ui-monospace, Menlo, monospace; letter-spacing: .04em;
+  color: var(--cream); background: #050606b0; padding: 5px 8px; }
+
+.ui, #top { padding-inline: var(--inset); transition: opacity .25s ease; text-shadow: 0 1px 8px var(--base), 0 1px 3px var(--base); }
+.ui { position: absolute; left: 0; right: 0; z-index: 2; }
+body.idle :is(.ui, #top) { opacity: .2; transition-duration: .9s; }
+body.idle :is(.ui, #top):is(:hover, :focus-within) { opacity: 1; transition-duration: .25s; }
+body:not(.started) #theater > :is(.ui, #credit) { visibility: hidden; }
+
+/* ---- 上部バー(共通ナビ案A)--------------------------------------------------------------- */
+#top {
+  --nav-gap: 12px;
+  position: relative; z-index: 4; align-self: start;
+  display: grid; grid-template: "back sep brand . quality vsep site" auto / auto auto auto 1fr auto auto auto;
+  align-items: center; column-gap: var(--nav-gap);
+  padding-top: max(7px, env(safe-area-inset-top)); padding-bottom: 20px;
+  white-space: nowrap; pointer-events: none;
+}
+#top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#050606b5, transparent); }
+#top::before, #top :is(.sep, .brand, #quality, .vsep) { transition: opacity .5s ease, visibility .5s; }
+#top a, #quality button { padding-block: 6px; color: var(--soft); pointer-events: auto; }
+#top a { display: inline-flex; align-items: center; text-decoration: none; transition: opacity .5s ease, color .2s ease; }
+#top a:is(:hover, :focus-visible), #quality button:is(:hover:enabled, [aria-pressed="true"]) { color: var(--cream); }
+#back { grid-area: back; justify-self: start; }
+#top > .sep { grid-area: sep; }
+#top .sep { color: var(--grey); }
+#top .brand { grid-area: brand; font-weight: 600; letter-spacing: .26em; }
+#quality, #site { display: flex; align-items: center; justify-self: end; }
+#quality { grid-area: quality; gap: 6px; }
+#quality button { padding-inline: 2px; }
+#quality button:disabled { pointer-events: none; }
+.vsep { grid-area: vsep; width: 1px; height: 1em; background: var(--grey); opacity: .55; }
+#site { grid-area: site; gap: var(--nav-gap); }
+#site svg { width: 13px; height: 13px; fill: currentColor; }
+/* 再生開始前: ‹ SHORTS と外部リンク 3 種だけを控えめに(#start より前面でクリック可能) */
+body:not(.started) #top::before,
+body:not(.started) #top :is(.sep, .brand, #quality, .vsep) { opacity: 0; visibility: hidden; pointer-events: none; }
+body:not(.started) #quality button { pointer-events: none; }
+body:not(.started) #top a:not(:hover, :focus-visible) { opacity: .75; }
+
+/* ---- 下部コントロール ------------------------------------------------------------------ */
+#controls { bottom: 0; padding-top: 28px; padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px)); background: linear-gradient(transparent, #050606eb); }
+/* 左右は中身の幅を下回らない 1fr: 余裕があれば表示モードは正確に中央、足りなければ重ならずに寄る */
+#bar { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; margin-inline: -7px; }
+.group { display: flex; align-items: center; white-space: nowrap; }
+#right { justify-self: end; }
+.control { position: relative; padding: 9px 7px; color: var(--soft); }
+.control:hover, .control[aria-pressed="true"], #play { color: var(--cream); }
+.control[aria-pressed="true"]::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--amber); position: absolute; bottom: 3px; left: calc(50% - 1.5px); }
+#play { min-width: 60px; text-align: left; }
+#clock { padding-left: 5px; font: 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--cream); }
+#rate { padding-left: 10px; font-size: 11px; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--amber); }
+.dot { color: var(--grey); }
+#timeline { --progress: 0%; width: 100%; height: 20px; display: block; cursor: pointer; appearance: none; -webkit-appearance: none; background: transparent; margin: 0; touch-action: none; }
+#timeline::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--cream) var(--progress), #e2d6ba44 var(--progress)); }
+#timeline::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--cream) var(--progress), #e2d6ba44 var(--progress)); }
+#timeline::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 8px; height: 8px; margin-top: -3px; border: 0; border-radius: 50%; background: var(--amber); }
+#timeline::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--amber); }
+/* MUSIC クレジット: 画面最下部中央に固定(操作バーの下余白より下) */
+#credit { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 2; text-align: center; font-size: 8px; letter-spacing: .26em; padding-left: .26em;
+  color: var(--grey); opacity: .7; pointer-events: none; transition: opacity .7s ease; }
+body.idle #credit { opacity: .25; }
+
+/* ---- SPLIT 仕切り線(--split = 左側の割合)----------------------------------------------- */
+#split { position: absolute; inset-block: 0; left: var(--split, 50%); width: 0; pointer-events: none; --split: 50%; }
+#split-line { position: absolute; inset-block: 0; left: -20px; width: 40px; cursor: ew-resize; touch-action: none; pointer-events: auto; }
+#split-line::before { content: ""; position: absolute; inset-block: 0; left: 19.5px; width: 1px; background: var(--cream); }
+#split-line::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 13px; height: 13px;
+  border: 1px solid var(--cream); border-radius: 50%; background: #050606ac; }
+.split-label { position: absolute; top: 50%; transform: translateY(-50%); background: #050606cc; padding: 6px 8px; font-size: 10px; line-height: 1; letter-spacing: .16em; color: var(--cream); white-space: nowrap; text-shadow: none; }
+#split-left { right: 25px; pointer-events: auto; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #e2d6ba80; }
+#split-left:hover { text-decoration-color: var(--amber); }
+#split-right { left: 25px; pointer-events: none; }
+#split[data-edge="left"] #split-left { left: 25px; right: auto; top: calc(50% - 25px); }
+#split[data-edge="right"] #split-right { right: 25px; left: auto; top: calc(50% - 25px); }
+
+/* ---- タイトルカード(ロード・開始・画質切替・エラー)------------------------------------------ */
+#start { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 24px 12px;
+  background: radial-gradient(ellipse at center, #05060661, #050606ed 85%); transition: opacity .65s ease; }
+#start.closing { opacity: 0; pointer-events: none; }
+#title { margin: 0; padding-left: .14em; font: 400 clamp(26px, 7vw, 96px)/1 var(--title); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--cream); }
+#startActions { display: grid; place-items: center; margin-top: clamp(18px, 5vh, 48px); }
+#startActions > * { grid-area: 1 / 1; }
+.startButtons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease, visibility .5s; }
+#start.ready .startButtons { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.startButtons button { min-height: 44px; padding: 10px 19px; font-size: 11px; letter-spacing: .22em; }
+#startSound { border: 1px solid #e2d6ba99; color: var(--cream); transition: border-color .3s ease, background .3s ease; }
+#startSound:hover:enabled { border-color: var(--cream); background: #e2d6ba10; }
+#startMute { color: color-mix(in srgb, var(--cream) 62%, var(--grey)); transition: color .3s ease; }
+#startMute:hover:enabled { color: var(--cream); }
+#loading { margin: 0; color: var(--cream); letter-spacing: .24em; padding-left: .24em; font-size: clamp(11px, 1.1vw, 13px); font-variant-numeric: tabular-nums;
+  transition: opacity .5s ease, visibility .5s; }
+#loading span { display: inline-block; }
+#start:not(.ready):not(.error) #loading span { animation: loading-pulse 1.8s ease-in-out infinite; }
+#start.ready #loading { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+.nojs { margin: 0; max-width: 90vw; color: var(--grey); letter-spacing: .08em; line-height: 1.8; white-space: normal; }
+#error { max-width: 460px; margin: clamp(18px, 5vh, 48px) auto 0; color: var(--cream); letter-spacing: .04em; font-size: 14px; line-height: 1.7; white-space: pre-line; user-select: text; -webkit-user-select: text; }
+
+/* ---- 中〜狭い横画面: 余白と字間を詰めて 1 行を保つ ------------------------------------------------ */
+@media (max-width: 860px), (max-height: 484px) {
+  #top { --nav-gap: 8px; font-size: 11px; letter-spacing: .09em; padding-bottom: 14px; }
+  #top .brand { letter-spacing: .16em; }
+  #quality { gap: 4px; }
+  #site svg { width: 12px; height: 12px; }
+  #controls { padding-top: 14px; padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px)); }
+  #bar { font-size: 11px; letter-spacing: .1em; margin-inline: -5px; }
+  .control { padding-inline: 5px; }
+  #play { min-width: 50px; }
+  #clock, #rate { font-size: 10px; }
+  #hud { top: 44px; }
+}
+/* 極小の横画面: 左ブロックは上段に揃え、右ブロックだけ 2 段(上段 = 外部リンク / 下段 = LITE / HIGH) */
+@media (aspect-ratio > 1/1) and ((width < 660px) or (height < 372px)) {
+  #top { grid-template: "back sep brand . site" auto "back sep brand . quality" auto / auto auto auto 1fr auto; row-gap: 0; padding-bottom: 12px; letter-spacing: .06em; }
+  #top .brand { letter-spacing: .12em; }
+  #top .vsep { display: none; }
+  #top > :is(#back, .sep, .brand) { align-self: start; padding-block: 6px; }
+  #top a, #quality button { padding-block: 4px; }
+  #controls { padding-top: 8px; padding-bottom: max(20px, calc(env(safe-area-inset-bottom) + 14px)); }
+  #bar { font-size: 9.5px; letter-spacing: .06em; margin-inline: -4px; }
+  .control { padding: 8px 4px; }
+  #play { min-width: 40px; }
+  #clock, #rate { font-size: 9px; letter-spacing: .02em; }
+  #clock { padding-left: 2px; }
+  #rate { padding-left: 5px; }
+  #credit { font-size: 7px; bottom: max(5px, env(safe-area-inset-bottom)); }
+  #hud { top: 60px; }
+}
+/* ---- 縦画面: 上部バーは画面最上部の黒余白(2 段)、操作バーは映像直下の黒余白(2 段)----------------------- */
+@media (max-aspect-ratio: 1/1) {
+  #top { position: fixed; inset: 0 0 auto; width: 100%; grid-template: "back site" auto "brand quality" auto / 1fr auto; row-gap: 2px;
+    padding-top: max(10px, env(safe-area-inset-top)); padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+    font-size: 11px; letter-spacing: .1em; }
+  #top::before { display: none; }
+  #top > :is(.sep, .vsep) { display: none; }
+  #top .brand { justify-self: start; letter-spacing: .18em; }
+  #controls { top: 100%; bottom: auto; background: none; padding-top: 8px; padding-bottom: 0; }
+  #bar { grid-template: "left right" auto "modes modes" auto / 1fr auto; row-gap: 2px; }
+  #left { grid-area: left; }
+  #modes { grid-area: modes; justify-self: center; }
+  #right { grid-area: right; }
+  .control { padding-inline: 6px; }
+  #credit { bottom: max(16px, env(safe-area-inset-bottom)); }
+  #hud { top: 10px; }
+}
+/* 狭いスマホ縦(〜400px): 6 つの表示モードが 1 行、上部バー 2 段目が重ならない字間へ */
+@media (max-aspect-ratio: 1/1) and (max-width: 400px) {
+  #top { --nav-gap: 10px; letter-spacing: .08em; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  #top .brand { letter-spacing: .12em; }
+  #bar { font-size: 11px; letter-spacing: .1em; margin-inline: -5px; }
+  .control { padding-inline: 5px; }
+  #modes .control { padding-inline: 4px; }
+  #clock, #rate { font-size: 10px; }
+  .ui { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  #start #loading span { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="theater" inert>
+  <div id="stage">
+    <div id="split" hidden>
+      <div id="split-line" role="separator" aria-orientation="vertical" aria-label="Split position"></div>
+      <button id="split-left" class="split-label" type="button" aria-label="Switch left view: WIRE, CLAY, REAL, ANIME">WIRE</button>
+      <span id="split-right" class="split-label">FINAL</span>
+    </div>
+  </div>
+  <div id="controls" class="ui">
+    <input id="timeline" type="range" min="0" max="56.667" value="0" step="any" aria-label="Timeline">
+    <div id="bar">
+      <div id="left" class="group">
+        <button id="play" class="control" type="button" aria-label="Play">PLAY</button>
+        <output id="clock" for="timeline">00:00 / 00:57</output>
+        <span id="rate" hidden>0.5×</span>
+      </div>
+      <div id="modes" class="group" role="group" aria-label="View mode">
+        <button class="control" type="button" data-v="hybrid" aria-pressed="true">FINAL</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-v="real" aria-pressed="false">REAL</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-v="anime" aria-pressed="false">ANIME</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-v="clay" aria-pressed="false">CLAY</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-v="wire" aria-pressed="false">WIRE</button><span class="dot" aria-hidden="true">·</span>
+        <button class="control" type="button" data-v="split" aria-pressed="false">SPLIT</button>
+      </div>
+      <div id="right" class="group">
+        <button id="reset" class="control" type="button" hidden>RESET</button>
+        <button id="orbit" class="control" type="button" aria-pressed="false">ORBIT</button><span class="dot" aria-hidden="true">·</span>
+        <button id="sound" class="control" type="button" aria-label="Sound" aria-pressed="true">SOUND</button>
+      </div>
+    </div>
+  </div>
+  <div id="credit">MUSIC: GEMINI</div>
+</main>
+<header id="top">
+  <a id="back" href="../">‹ SHORTS</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span class="brand">BAYSIDE 1987 HYBRID</span>
+  <div id="quality" role="group" aria-label="Render quality">
+    <button type="button" data-q="lite" aria-pressed="false" disabled>LITE</button>
+    <span class="sep" aria-hidden="true">/</span>
+    <button type="button" data-q="high" aria-pressed="false" disabled>HIGH</button>
+  </div>
+  <span class="vsep" aria-hidden="true"></span>
+  <nav id="site" aria-label="External links">
+    <a href="https://github.com/yoshi-visuals" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    <a href="https://github.com/yoshi-visuals/shorts/tree/main/bayside-1987-hybrid" target="_blank" rel="noopener noreferrer">REPOSITORY</a>
+    <a href="https://x.com/yoshi_visuals" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"/></svg>
+    </a>
+  </nav>
+</header>
+<section id="start" aria-labelledby="title">
+  <div id="startPrompt">
+    <h1 id="title">BAYSIDE 1987 HYBRID</h1>
+    <div id="startActions">
+      <div class="startButtons">
+        <button id="startSound" type="button" disabled>PLAY WITH SOUND</button>
+        <button id="startMute" type="button" disabled>PLAY MUTED</button>
+      </div>
+      <p id="loading" role="status"><span>LOADING 00%</span></p>
+      <noscript><p class="nojs">This demo requires JavaScript and a current browser with WebGL 2.</p></noscript>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </div>
+</section>
+<audio id="a" src="assets/audio.mp3?v=37f31521" preload="none" playsinline></audio>
+<script>
+// WebGL 2 と ES モジュールが使えない環境では、LOADING の代わりに案内を出す
+(function () {
+  var gl = false, mod = 'noModule' in document.createElement('script');
+  try { var c = document.createElement('canvas'); gl = !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) {}
+  if (gl && mod) return;
+  document.getElementById('startActions').hidden = true;
+  var e = document.getElementById('error');
+  e.hidden = false;
+  e.textContent = (gl ? 'This browser does not support JavaScript modules.' : 'This demo needs WebGL 2, which is not available in this browser.') + '\nPlease open it in a current version of Chrome, Safari, Edge or Firefox.\n\nWebGL 2 に対応した最新のブラウザでご覧ください。';
+  document.getElementById('start').classList.add('error');
+  document.body.classList.add('failed');
+  window.__unsupported = true;
+})();
+// app.min.js のダウンロード中だけ動く事前進捗: 経過時間の漸近カーブで LOADING 00% → 最大 11%(12% には届かない)。app.js が stop() で引き継ぐ
+(function () {
+  if (window.__unsupported) return;
+  var el = document.querySelector('#loading span'), t0 = performance.now(), v = 0, id = 0, on = true;
+  function tick() {
+    if (!on) return;
+    var n = Math.min(11, Math.floor(12 * (1 - Math.exp(-(performance.now() - t0) / 1800))));
+    if (n > v) { v = n; el.textContent = 'LOADING ' + (v < 10 ? '0' : '') + v + '%'; }
+    id = setTimeout(tick, 60);
+  }
+  window.__preLoad = { stop: function () { on = false; clearTimeout(id); return v; } };
+  tick();
+})();
+</script>
+<script type="module">if(!window.__unsupported)import('./app.min.js?v=7c5b6e04').catch(function(e){if(window.__preLoad)window.__preLoad.stop();document.getElementById('startActions').hidden=true;var x=document.getElementById('error');x.hidden=false;x.textContent='This demo could not start.\n'+(e&&e.message||'');document.getElementById('start').classList.add('error');document.body.classList.add('failed');});</script>
+</body>
+</html>
