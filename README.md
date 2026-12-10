@@ -11,12 +11,12 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 
 ## Works
 
-| No. | Title | Renderer | Length | Live Demo | Folder |
+| No. | Preview | Title | Renderer | Live Demo | Folder |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [Open](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
-| 02 | **RESONANCE** | WebGPU (PC) | 00:38 | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
-| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
-| 04 | **BAYSIDE 1987 HYBRID** | WebGL 2 | 00:57 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
+| 01 | <a href="https://yoshi-visuals.github.io/shorts/platform-0/"><img src="platform-0/ogp.jpg" alt="PLATFORM 0" width="160"></a> | **PLATFORM 0** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+| 02 | <a href="https://yoshi-visuals.github.io/shorts/resonance/"><img src="resonance/ogp.jpg" alt="RESONANCE" width="160"></a> | **RESONANCE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
+| 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 
 ## Controls
 
@@ -33,7 +33,7 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 
 ## Credits & License
 
-- Author: [Yoshi](https://github.com/yoshi-visuals)
+- Author: [Yoshi / よっしぃ](https://github.com/yoshi-visuals)
 - X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - [Three.js](https://threejs.org/) — MIT License (see [`vendor/three/LICENSE`](./vendor/three/LICENSE))
 
@@ -53,12 +53,12 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 
 ### 作品
 
-| No. | タイトル | 描画 | 尺 | ライブデモ | フォルダ |
+| No. | プレビュー | タイトル | 描画 | ライブデモ | フォルダ |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **PLATFORM 0** | WebGL 2 | 01:00 | [開く](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
-| 02 | **RESONANCE** | WebGPU（PC） | 00:38 | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
-| 03 | **BAYSIDE 1987** | WebGL 2 | 00:57 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
-| 04 | **BAYSIDE 1987 HYBRID** | WebGL 2 | 00:57 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
+| 01 | <a href="https://yoshi-visuals.github.io/shorts/platform-0/"><img src="platform-0/ogp.jpg" alt="PLATFORM 0" width="160"></a> | **PLATFORM 0** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/platform-0/) | [`platform-0/`](./platform-0/) |
+| 02 | <a href="https://yoshi-visuals.github.io/shorts/resonance/"><img src="resonance/ogp.jpg" alt="RESONANCE" width="160"></a> | **RESONANCE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
+| 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
+| 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 
 ### 操作
 
@@ -75,7 +75,7 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 
 ### クレジットとライセンス
 
-- 制作：[Yoshi](https://github.com/yoshi-visuals)
+- 制作：[Yoshi / よっしぃ](https://github.com/yoshi-visuals)
 - X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - [Three.js](https://threejs.org/) — MIT License（[`vendor/three/LICENSE`](./vendor/three/LICENSE)）
 
