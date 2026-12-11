@@ -30,7 +30,7 @@ Keyboard: Space play / pause, ← / → 2 s, 1–4 views, O orbit, R reset, M so
 
 ## Credits & License
 
-- Author: [Yoshi](https://github.com/yoshi-visuals)
+- Author: [Yoshi / よっしぃ](https://github.com/yoshi-visuals)
 - X: [@yoshi_visuals](https://x.com/yoshi_visuals)
 - Music: Gemini
 - [Three.js](https://threejs.org/) — MIT License (see [`vendor/three/LICENSE`](./vendor/three/LICENSE))
