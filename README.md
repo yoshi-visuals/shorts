@@ -17,6 +17,7 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | 02 | <a href="https://yoshi-visuals.github.io/shorts/resonance/"><img src="resonance/ogp.jpg" alt="RESONANCE" width="160"></a> | **RESONANCE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
 | 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
 | 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
+| 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
 
 ## Controls
 
@@ -59,6 +60,7 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | 02 | <a href="https://yoshi-visuals.github.io/shorts/resonance/"><img src="resonance/ogp.jpg" alt="RESONANCE" width="160"></a> | **RESONANCE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/resonance/) | [`resonance/`](./resonance/) |
 | 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
 | 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
+| 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
 
 ### 操作
 
