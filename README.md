@@ -18,6 +18,7 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
 | 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 | 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
+| 06 | <a href="https://yoshi-visuals.github.io/shorts/someone-on-the-115/"><img src="someone-on-the-115/ogp.jpg" alt="SOMEONE ON THE 1:15" width="160"></a> | **SOMEONE ON THE 1:15** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/someone-on-the-115/) | [`someone-on-the-115/`](./someone-on-the-115/) |
 
 ## Controls
 
@@ -61,6 +62,7 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | 03 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987/"><img src="bayside-1987/ogp.jpg" alt="BAYSIDE 1987" width="160"></a> | **BAYSIDE 1987** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987/) | [`bayside-1987/`](./bayside-1987/) |
 | 04 | <a href="https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/"><img src="bayside-1987-hybrid/ogp.jpg" alt="BAYSIDE 1987 HYBRID" width="160"></a> | **BAYSIDE 1987 HYBRID** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/bayside-1987-hybrid/) | [`bayside-1987-hybrid/`](./bayside-1987-hybrid/) |
 | 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
+| 06 | <a href="https://yoshi-visuals.github.io/shorts/someone-on-the-115/"><img src="someone-on-the-115/ogp.jpg" alt="SOMEONE ON THE 1:15" width="160"></a> | **SOMEONE ON THE 1:15** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/someone-on-the-115/) | [`someone-on-the-115/`](./someone-on-the-115/) |
 
 ### 操作
 
