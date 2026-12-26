@@ -20,6 +20,7 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
 | 06 | <a href="https://yoshi-visuals.github.io/shorts/someone-on-the-115/"><img src="someone-on-the-115/ogp.jpg" alt="SOMEONE ON THE 1:15" width="160"></a> | **SOMEONE ON THE 1:15** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/someone-on-the-115/) | [`someone-on-the-115/`](./someone-on-the-115/) |
 | 07 | <a href="https://yoshi-visuals.github.io/shorts/morning-lane/"><img src="morning-lane/ogp.jpg" alt="MORNING LANE" width="160"></a> | **MORNING LANE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/morning-lane/) | [`morning-lane/`](./morning-lane/) |
+| 08 | <a href="https://yoshi-visuals.github.io/shorts/golden-canal/"><img src="golden-canal/ogp.jpg" alt="GOLDEN CANAL" width="160"></a> | **GOLDEN CANAL** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/golden-canal/) | [`golden-canal/`](./golden-canal/) |
 
 ## Controls
 
@@ -65,6 +66,7 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | 05 | <a href="https://yoshi-visuals.github.io/shorts/summer-line/"><img src="summer-line/ogp.jpg" alt="SUMMER LINE" width="160"></a> | **SUMMER LINE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/summer-line/) | [`summer-line/`](./summer-line/) |
 | 06 | <a href="https://yoshi-visuals.github.io/shorts/someone-on-the-115/"><img src="someone-on-the-115/ogp.jpg" alt="SOMEONE ON THE 1:15" width="160"></a> | **SOMEONE ON THE 1:15** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/someone-on-the-115/) | [`someone-on-the-115/`](./someone-on-the-115/) |
 | 07 | <a href="https://yoshi-visuals.github.io/shorts/morning-lane/"><img src="morning-lane/ogp.jpg" alt="MORNING LANE" width="160"></a> | **MORNING LANE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/morning-lane/) | [`morning-lane/`](./morning-lane/) |
+| 08 | <a href="https://yoshi-visuals.github.io/shorts/golden-canal/"><img src="golden-canal/ogp.jpg" alt="GOLDEN CANAL" width="160"></a> | **GOLDEN CANAL** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/golden-canal/) | [`golden-canal/`](./golden-canal/) |
 
 ### 操作
 
