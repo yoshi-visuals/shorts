@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://yoshi-visuals.github.io/shorts/ogp.jpg">
   <link rel="icon" href="data:,">
   <!-- the first work's image (WORKS[0] in src/works.js): fetched alongside app.min.js, never after it -->
-  <link rel="preload" as="image" href="./200-am-matsuda-electric/ogp.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./starfall-over-the-mint-cafe/ogp.jpg" fetchpriority="high">
   <style>
     /* No frames, no glass, no color: white type in fine weights, a lot of black.
        Sizes follow the viewport width (clamp) from a laptop up to a large monitor;
@@ -135,11 +135,11 @@
       filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
     }
 
-    /* bottom centre: the arrows sit just outside a column as wide as the longest title (25 letters), not at the far ends */
+    /* bottom centre: the arrows sit just outside a column as wide as the longest title (27 letters), not at the far ends */
     .ui-work {
       left: 50%; bottom: calc(clamp(30px, 2.6vw, 48px) + env(safe-area-inset-bottom, 0px));
       width: max-content; max-width: calc(100vw - 24px); transform: translateX(-50%);
-      display: grid; grid-template-columns: var(--ui-arrow-w) minmax(0, calc(var(--ui-fs-title) * 28)) var(--ui-arrow-w);
+      display: grid; grid-template-columns: var(--ui-arrow-w) minmax(0, calc(var(--ui-fs-title) * 30)) var(--ui-arrow-w);
       align-items: center; justify-items: center; text-align: center;
     }
     /* legibility over the white floor: a soft, edgeless shade (no panel) */
@@ -155,7 +155,7 @@
     .ui-work-no { font-size: var(--ui-fs-no); font-weight: 400; letter-spacing: 0.34em; padding-left: 0.34em; color: rgba(255, 255, 255, 0.8); font-variant-numeric: tabular-nums; }
     .ui-work-info .ui-work-title {
       margin-top: calc(6px + var(--ui-fs-title) * 0.33);
-      font-size: min(var(--ui-fs-title), calc((100vw - 24px - 2 * var(--ui-arrow-w)) / 28)); font-weight: 300; letter-spacing: 0.48em; padding-left: 0.48em; line-height: 1.15; color: #fff;
+      font-size: min(var(--ui-fs-title), calc((100vw - 24px - 2 * var(--ui-arrow-w)) / 30)); font-weight: 300; letter-spacing: 0.45em; padding-left: 0.45em; line-height: 1.35; color: #fff;
     }
     .ui-work-info .ui-work-meta { margin-top: calc(4px + var(--ui-fs-title) * 0.33); font-size: var(--ui-fs-small); font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; color: rgba(255, 255, 255, 0.76); }
     .ui-work-info.is-in { animation: ui-in 0.75s var(--ui-ease) both; }
@@ -211,7 +211,7 @@
     .ui-index-scroll::-webkit-scrollbar { display: none; }
     .ui-index-list {
       list-style: none; margin: auto 0; padding: 0;
-      width: min(50vw, clamp(600px, 36vw + 140px, 840px)); margin-left: clamp(30px, 6.5vw, 148px);
+      width: min(52vw, clamp(600px, 36vw + 140px, 840px)); margin-left: clamp(30px, 6.5vw, 148px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .ui-row {
@@ -224,7 +224,7 @@
       padding: clamp(22px, 1.6vw, 30px) 0 clamp(21px, 1.55vw, 29px); text-align: left; color: rgba(255, 255, 255, 0.66); transition: color 0.45s ease;
     }
     .ui-row-no { font-size: var(--ui-fs-no); letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
-    .ui-row-title { font-size: var(--ui-fs-row); font-weight: 300; letter-spacing: 0.26em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ui-row-title { font-size: var(--ui-fs-row); line-height: 1.35; font-weight: 300; letter-spacing: 0.26em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ui-row-meta { font-size: var(--ui-fs-small); letter-spacing: 0.26em; opacity: 0.8; white-space: nowrap; }
     .ui-row-pick:hover, .ui-row-pick:focus-visible, .ui-row.is-current .ui-row-pick { color: #fff; }
     .ui-row.is-current .ui-row-pick:not(:hover) .ui-row-meta { opacity: 0.68; }
@@ -251,6 +251,13 @@
     @keyframes ui-out { to { opacity: 0; transform: translateY(-4px); } }
 
     /* --- narrow screens ---------------------------------------------------- */
+    /* Keep the 27-letter title and metadata clear of the preview on narrow desktops. */
+    @media (min-width: 900px) and (max-width: 1100px) {
+      .ui-index-list { margin-left: 5vw; }
+      .ui-row-pick { grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 10px; }
+      .ui-row-title, .ui-row-meta { letter-spacing: 0.16em; }
+      .ui-row-go { width: 40px; }
+    }
     @media (max-width: 899px) {
       .ui-index-list { width: auto; margin-left: 30px; margin-right: 22px; }
       .ui-row-pick { grid-template-columns: 40px minmax(0, 1fr); row-gap: 9px; }
@@ -274,15 +281,15 @@
       .ui-nav .ui-link:not(.ui-link--icon) { margin-right: -0.32em; }
       .ui-nav .ui-link--icon { --ui-icon-pad: 12px; padding: 9px var(--ui-icon-pad); margin: -3px calc(-1 * var(--ui-icon-pad)); }
       .ui-hud .ui-link--icon:focus-visible { outline-offset: 0; }
-      .ui-work { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 16px); grid-template-columns: var(--ui-arrow-w) 1fr var(--ui-arrow-w); }
-      /* the longest title (25 letters) stays whole between the arrows down to 360px */
-      .ui-work-info .ui-work-title { margin-top: 13px; font-size: min(var(--ui-fs-title), calc((100vw - 16px - 2 * var(--ui-arrow-w)) / 21)); letter-spacing: 0.22em; padding-left: 0.22em; }
+      .ui-work { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); max-width: none; width: calc(100vw - 16px); grid-template-columns: var(--ui-arrow-w) 1fr var(--ui-arrow-w); }
+      /* the longest title (27 letters) stays whole between the arrows down to 360px */
+      .ui-work-info .ui-work-title { margin-top: 13px; font-size: min(var(--ui-fs-title), calc((100vw - 16px - 2 * var(--ui-arrow-w)) / 21.5)); letter-spacing: 0.14em; padding-left: 0.14em; }
       .ui-work-info .ui-work-meta { margin-top: 11px; }
       .ui-enter { margin-top: 12px; }
       .ui-hint { margin-bottom: 30px; }
       .ui-index-list { margin-left: 20px; margin-right: 16px; }
       .ui-row-pick { grid-template-columns: 32px minmax(0, 1fr); column-gap: 10px; }
-      .ui-row-title { font-size: min(var(--ui-fs-row), calc((100vw - 114px) / 19.6)); letter-spacing: 0.18em; }
+      .ui-row-title { font-size: min(var(--ui-fs-row), calc((100vw - 114px) / 21.5)); letter-spacing: 0.14em; }
       .ui-row.is-current::before { left: -14px; width: 8px; }
       .ui-row-go { width: 36px; font-size: 13px; }
       .ui-index-scroll { padding-top: 96px; }
@@ -322,6 +329,6 @@
       })(t0);
     })();
   </script>
-  <script src="./app.min.js?v=8f128a33" defer></script>
+  <script src="./app.min.js?v=3179cd6a" defer></script>
 </body>
 </html>

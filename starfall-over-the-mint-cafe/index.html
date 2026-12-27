@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050606" />
+    <title>STARFALL OVER THE MINT CAFÉ</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="canonical"
+      href="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/"
+    />
+    <meta
+      name="description"
+      content="A black cat walks past the curved windows of a mint-green café in a Tokyo alley at night. A shooting star streaks above Tokyo Tower in this real-time 3D watercolor short made with Three.js and WebGL 2."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="YOSHI / SHORTS" />
+    <meta
+      property="og:url"
+      content="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/"
+    />
+    <meta property="og:title" content="STARFALL OVER THE MINT CAFÉ" />
+    <meta
+      property="og:description"
+      content="A black cat walks past the curved windows of a mint-green café in a Tokyo alley at night. A shooting star streaks above Tokyo Tower in this real-time 3D watercolor short made with Three.js and WebGL 2."
+    />
+    <meta
+      property="og:image"
+      content="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
+      property="og:image:alt"
+      content="A streetlight on a utility pole illuminates a Tokyo alley with noren curtains, a red lantern and a bicycle. A black cat stands by the entrance to a mint-green café with warmly lit curved windows and hydrangeas. An airliner leaves a contrail across the starry sky above distant Tokyo Tower."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="STARFALL OVER THE MINT CAFÉ" />
+    <meta
+      name="twitter:description"
+      content="A black cat walks past the curved windows of a mint-green café in a Tokyo alley at night. A shooting star streaks above Tokyo Tower in this real-time 3D watercolor short made with Three.js and WebGL 2."
+    />
+    <meta
+      name="twitter:image"
+      content="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/ogp.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="A streetlight on a utility pole illuminates a Tokyo alley with noren curtains, a red lantern and a bicycle. A black cat stands by the entrance to a mint-green café with warmly lit curved windows and hydrangeas. An airliner leaves a contrail across the starry sky above distant Tokyo Tower."
+    />
+    <style>
+      :root {
+        --base: #050606;
+        --cream: #e2d6ba;
+        --grey: #7d7b74;
+        --amber: #c4832b;
+        --soft: color-mix(in srgb, var(--cream) 72%, var(--grey));
+        --title:
+          'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow',
+          system-ui, sans-serif;
+        --inset: clamp(12px, 2.2vw, 30px);
+        --theater-width: min(100vw, 177.77778dvh);
+      }
+      @supports not (height: 1dvh) {
+        :root {
+          --theater-width: min(100vw, 177.77778vh);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        margin: 0;
+        display: grid;
+        grid-template: 1fr auto 1fr / 1fr;
+        place-items: center;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: var(--base);
+        color: var(--cream);
+        font:
+          400 12px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 0.16em;
+      }
+      button,
+      a {
+        background: none;
+        color: var(--soft);
+        text-shadow: inherit;
+        border: none;
+        font: inherit;
+        letter-spacing: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        padding: 6px 0;
+        white-space: nowrap;
+        transition: color 0.25s;
+      }
+      button:hover,
+      a:hover,
+      button[aria-pressed='true'],
+      :focus-visible {
+        color: var(--cream);
+      }
+      :focus-visible {
+        outline: 1px solid var(--cream);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #theater,
+      #top {
+        grid-area: 2 / 1;
+        width: var(--theater-width);
+        position: relative;
+      }
+      #theater {
+        aspect-ratio: 16/9;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        cursor: default;
+      }
+      #stage.drawn canvas {
+        opacity: 1;
+      }
+      .orbit #stage canvas {
+        cursor: grab;
+        touch-action: none;
+      }
+      .orbit #stage.dragging canvas {
+        cursor: grabbing;
+      }
+      body.idle:not(.orbit):not(.split) #stage canvas {
+        cursor: none;
+      }
+      .ui,
+      #top {
+        text-shadow:
+          0 1px 8px var(--base),
+          0 1px 3px var(--base);
+        transition: opacity 0.25s;
+      }
+      body.idle :is(.ui, #top):not(:hover):not(:focus-within) {
+        opacity: 0.2;
+        transition-duration: 0.9s;
+      }
+      body:not(.started) .ui {
+        visibility: hidden;
+      }
+
+      /* タイトルと読み込み */
+      #start {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: radial-gradient(ellipse at center, #05060661, #050606ed 85%);
+        transition: opacity 0.65s;
+      }
+      #start.closing {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #start > div {
+        width: 100%;
+        min-width: 0;
+      }
+      #title {
+        width: max-content;
+        position: relative;
+        left: 50%;
+        font: 400 clamp(19px, 5.2vw, 84px) / 1.2 var(--title);
+        white-space: nowrap;
+        color: var(--cream);
+        letter-spacing: 0.12em;
+        margin: 0;
+        transform: translateX(-50%);
+      }
+      #startActions {
+        display: grid;
+        place-items: center;
+        margin-top: clamp(22px, 5vh, 54px);
+      }
+      .startButtons,
+      #loading {
+        grid-area: 1/1;
+      }
+      #loading {
+        color: var(--cream);
+        animation: pulse 1.8s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0.72;
+        }
+      }
+      .startButtons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(6px);
+        transition:
+          opacity 0.45s 0.18s,
+          transform 0.45s 0.18s;
+      }
+      #start.ready #loading {
+        visibility: hidden;
+        animation: none;
+      }
+      #start.ready .startButtons {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+      .startButtons button {
+        min-height: 44px;
+        padding: 10px 19px;
+        font-size: 11px;
+        letter-spacing: 0.22em;
+      }
+      #startSound {
+        border: 1px solid #e2d6ba99;
+        color: var(--cream);
+      }
+      #startSound:hover {
+        border-color: var(--cream);
+        background: #e2d6ba10;
+      }
+      #startMute {
+        color: color-mix(in srgb, var(--cream) 62%, var(--grey));
+      }
+      #startMute:hover {
+        color: var(--cream);
+      }
+      #error {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      #error,
+      noscript p {
+        max-width: min(85vw, 480px);
+        margin: 24px auto;
+        letter-spacing: 0.06em;
+      }
+
+      /* 上下の操作を映像の幅に合わせる */
+      #top {
+        z-index: 4;
+        align-self: start;
+        display: grid;
+        grid-template-columns: auto auto 1fr auto auto auto;
+        align-items: center;
+        gap: 0 1.1em;
+        white-space: nowrap;
+        background: linear-gradient(#050606b5, transparent);
+        padding: max(7px, env(safe-area-inset-top)) var(--inset) 28px;
+      }
+      .brand {
+        letter-spacing: 0.12em;
+      }
+      .sep,
+      #modes span,
+      .right span {
+        color: var(--grey);
+      }
+      .vsep {
+        width: 1px;
+        height: 1em;
+        background: var(--grey);
+      }
+      .site,
+      #quality,
+      .left,
+      .right,
+      #modes {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+      }
+      #quality {
+        gap: 0.6em;
+      }
+      svg {
+        display: block;
+        width: 1.12em;
+        fill: currentColor;
+      }
+      body:not(.started) #top {
+        background: none;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+      body:not(.started) #top a {
+        pointer-events: auto;
+      }
+      body:not(.started) #top :is(.brand, .sep, #quality, .vsep) {
+        visibility: hidden;
+      }
+      #controls {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 30px var(--inset) max(26px, calc(env(safe-area-inset-bottom) + 18px));
+        background: linear-gradient(transparent, #050606eb);
+      }
+      #timeline {
+        display: block;
+        width: 100%;
+        height: 20px;
+        margin: 0 0 4px;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+        touch-action: none;
+        --track: linear-gradient(
+          to right,
+          var(--cream) var(--played, 0%),
+          #e2d6ba44 var(--played, 0%)
+        );
+      }
+      #timeline::-webkit-slider-runnable-track {
+        height: 2px;
+        background: var(--track);
+      }
+      #timeline::-moz-range-track {
+        height: 2px;
+        background: var(--track);
+      }
+      #timeline::-webkit-slider-thumb {
+        appearance: none;
+        margin-top: -3px;
+        width: 8px;
+        height: 8px;
+        background: var(--amber);
+        border-radius: 50%;
+      }
+      #timeline::-moz-range-thumb {
+        width: 8px;
+        height: 8px;
+        border: 0;
+        background: var(--amber);
+        border-radius: 50%;
+      }
+      #bar {
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+        align-items: center;
+        white-space: nowrap;
+      }
+      #play {
+        min-width: 60px;
+        text-align: left;
+      }
+      #clock {
+        font-family: ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+      }
+      #rate {
+        color: var(--amber);
+      }
+      .right {
+        justify-self: end;
+      }
+      #modes button {
+        position: relative;
+      }
+      #modes button[aria-pressed='true']::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--amber);
+      }
+      #credit {
+        position: fixed;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        font-size: 8px;
+        letter-spacing: 0.26em;
+        color: var(--grey);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      #hud {
+        position: absolute;
+        left: 10px;
+        top: 15%;
+        padding: 6px;
+        background: #050606cc;
+        font: 11px/1.4 monospace;
+        letter-spacing: 0;
+        pointer-events: none;
+      }
+
+      /* 比較の仕切りと左右の札 */
+      #split {
+        --x: 50%;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #split-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--x);
+        width: 40px;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        pointer-events: auto;
+        touch-action: none;
+        outline: none;
+      }
+      #split-line::before,
+      #split-line::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--cream);
+        width: 1px;
+        inset-block: 0;
+      }
+      #split-line::after {
+        box-sizing: border-box;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 13px;
+        height: 13px;
+        border: 1px solid var(--cream);
+        border-radius: 50%;
+        background: #050606ac;
+      }
+      #split-line:focus-visible::after {
+        border-color: var(--amber);
+        box-shadow: 0 0 0 2px var(--amber);
+      }
+      .split-label {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #050606cc;
+        padding: 6px 8px;
+        font-size: 10px;
+      }
+      #split-left {
+        right: calc(100% - var(--x) + 20px);
+        pointer-events: auto;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: #e2d6ba80;
+      }
+      #split-left:hover {
+        text-decoration-color: var(--amber);
+      }
+      #split-right,
+      #split[data-edge='left'] #split-left {
+        left: calc(var(--x) + 20px);
+        right: auto;
+      }
+      #split[data-edge='right'] #split-right {
+        right: calc(100% - var(--x) + 20px);
+        left: auto;
+      }
+      #split[data-edge='left'] #split-left,
+      #split[data-edge='right'] #split-right {
+        top: calc(50% - 25px);
+      }
+
+      @media (max-width: 980px), (max-height: 484px) {
+        body {
+          font-size: 11px;
+          letter-spacing: 0.09em;
+        }
+        #top,
+        .site,
+        .left,
+        .right,
+        #modes {
+          column-gap: 0.65em;
+        }
+        .brand {
+          letter-spacing: 0.08em;
+        }
+        #title {
+          letter-spacing: 0.07em;
+        }
+      }
+      @media (orientation: landscape) and (max-width: 759px),
+        (orientation: landscape) and (max-height: 419px) {
+        #top {
+          grid-template-columns: auto auto 1fr auto;
+          padding-bottom: 10px;
+        }
+        #top {
+          font-size: clamp(8px, min(2vw, 3.4vh), 11px);
+        }
+        .site {
+          grid-area: 1/4;
+          justify-self: end;
+        }
+        #quality {
+          grid-area: 2/4;
+          justify-self: end;
+        }
+        .vsep {
+          display: none;
+        }
+        #bar {
+          font-size: clamp(8px, min(1.6vw, 2.85vh), 11px);
+          letter-spacing: 0.04em;
+        }
+        #play {
+          min-width: 4em;
+        }
+        .left,
+        .right,
+        #modes {
+          gap: 0.45em;
+        }
+        #controls {
+          padding-top: 10px;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #top {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto auto;
+          padding: max(7px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+            0 max(var(--inset), env(safe-area-inset-left));
+          background: none;
+        }
+        #top > .sep,
+        .vsep {
+          display: none;
+        }
+        .site {
+          grid-area: 1/2;
+          justify-self: end;
+        }
+        .brand {
+          grid-area: 2/1;
+        }
+        #quality {
+          grid-area: 2/2;
+          justify-self: end;
+        }
+        #controls {
+          top: 100%;
+          bottom: auto;
+          background: none;
+          padding: 10px var(--inset) 0;
+        }
+        #bar {
+          grid-template-columns: 1fr auto;
+          row-gap: 8px;
+        }
+        #modes {
+          grid-area: 2/1/3/3;
+          justify-self: center;
+          gap: 1em;
+        }
+        #credit {
+          bottom: max(16px, env(safe-area-inset-bottom));
+        }
+        #play {
+          min-width: 4em;
+        }
+        .left,
+        .right {
+          gap: 0.55em;
+        }
+      }
+      @media (max-width: 400px) {
+        .brand {
+          font-size: 10px;
+          letter-spacing: 0.06em;
+        }
+        #bar {
+          letter-spacing: 0.05em;
+        }
+      }
+      @media (max-width: 372px) {
+        .brand {
+          font-size: 9px;
+          letter-spacing: 0.04em;
+        }
+        #bar {
+          font-size: 10px;
+        }
+        #title {
+          letter-spacing: 0.06em;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #loading {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <main id="theater" inert>
+      <div id="stage">
+        <canvas role="img" aria-label="STARFALL OVER THE MINT CAFÉ, rendered in real time"></canvas>
+        <div id="split" hidden>
+          <div
+            id="split-line"
+            role="slider"
+            tabindex="0"
+            aria-label="Comparison divider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          ></div>
+          <button id="split-left" class="split-label">WIRE</button>
+          <span id="split-right" class="split-label">FINAL</span>
+        </div>
+      </div>
+      <div id="controls" class="ui">
+        <input
+          type="range"
+          id="timeline"
+          aria-label="Playback position in seconds"
+          min="0"
+          max="30"
+          value="0"
+          step="any"
+        />
+        <div id="bar">
+          <div class="left">
+            <button id="play">PLAY</button>
+            <span id="clock">00:00 / 00:30</span>
+            <span id="rate" hidden>0.5×</span>
+          </div>
+          <div id="modes">
+            <button>FINAL</button>
+            <span>·</span>
+            <button>CLAY</button>
+            <span>·</span>
+            <button>WIRE</button>
+            <span>·</span>
+            <button>SPLIT</button>
+          </div>
+          <div class="right">
+            <button id="reset" hidden>RESET</button>
+            <button id="orbit" aria-pressed="false">ORBIT</button>
+            <span>·</span>
+            <button id="audio">MUTED</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <nav id="top">
+      <a href="../">‹ SHORTS</a>
+      <span class="sep">/</span>
+      <span class="brand">STARFALL OVER THE MINT CAFÉ</span>
+      <div id="quality">
+        <button>LITE</button>
+        <span class="sep">/</span>
+        <button>HIGH</button>
+      </div>
+      <span class="vsep"></span>
+      <div class="site">
+        <a href="https://github.com/yoshi-visuals" target="_blank" rel="noopener noreferrer">
+          GITHUB
+        </a>
+        <a
+          href="https://github.com/yoshi-visuals/shorts/tree/main/starfall-over-the-mint-cafe"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          REPOSITORY
+        </a>
+        <a
+          href="https://x.com/yoshi_visuals"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M18.9 2H22l-7.1 8.1L23 22h-6.4l-5-7.2L5.3 22H2l8.1-9.3L2.6 2h6.6l4.5 6.5L18.9 2Zm-1.1 18h1.8L8.2 3.9h-2Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </nav>
+    <div id="credit" class="ui">MUSIC: GOOGLE FLOW MUSIC</div>
+    <section id="start">
+      <div>
+        <h1 id="title">STARFALL OVER THE MINT CAFÉ</h1>
+        <div id="startActions">
+          <div id="loading" role="status">LOADING 00%</div>
+          <div class="startButtons">
+            <button id="startSound">PLAY WITH SOUND</button>
+            <button id="startMute">PLAY MUTED</button>
+          </div>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <noscript>
+          <p>This short requires JavaScript and a browser with WebGL 2 support.</p>
+        </noscript>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var loading = document.getElementById('loading');
+        function showError(message) {
+          document.getElementById('startActions').hidden = true;
+          var notice = document.getElementById('error');
+          notice.textContent = message;
+          notice.hidden = false;
+        }
+        try {
+          var gl = document.createElement('canvas').getContext('webgl2');
+          if (!gl) throw Error();
+          var extension = gl.getExtension('WEBGL_lose_context');
+          if (extension) extension.loseContext();
+          if (!('noModule' in document.createElement('script'))) throw Error();
+        } catch (error) {
+          window.__unsupported = true;
+          showError('Please use a browser with WebGL 2 and JavaScript module support.');
+          return;
+        }
+        // 端末の代替フォントが広い場合だけ、左右の余白に合わせる。
+        var title = document.getElementById('title');
+        function fitTitle() {
+          var scale = Math.min(
+            1,
+            (document.documentElement.clientWidth - 24) / title.offsetWidth
+          );
+          title.style.transform = 'translateX(-50%) scaleX(' + scale + ')';
+        }
+        fitTitle();
+        window.addEventListener('resize', fitTitle);
+        var start = performance.now();
+        var handle,
+          value = 0;
+        function update(now) {
+          var elapsed = Math.max(0, now - start);
+          value = Math.min(11, Math.floor(12 * (1 - Math.exp(-elapsed / 1800))));
+          loading.textContent = 'LOADING ' + ('0' + value).slice(-2) + '%';
+          if (value < 11) handle = requestAnimationFrame(update);
+        }
+        function stop() {
+          cancelAnimationFrame(handle);
+          return value;
+        }
+        window.__preLoad = { stop: stop };
+        handle = requestAnimationFrame(update);
+      })();
+    </script>
+    <script type="module">
+      if (!window.__unsupported)
+        import('./app.min.js?v=4dbdacf1').catch(() => {
+          window.__preLoad.stop();
+          document.getElementById('startActions').hidden = true;
+          const notice = document.getElementById('error');
+          notice.hidden = false;
+          notice.textContent = 'Unable to load this short. Please reload the page.';
+        });
+    </script>
+  </body>
+</html>

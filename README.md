@@ -22,6 +22,9 @@ The gallery itself is a real-time WebGL 2 scene: a colorless natural-quartz geod
 | 07 | <a href="https://yoshi-visuals.github.io/shorts/morning-lane/"><img src="morning-lane/ogp.jpg" alt="MORNING LANE" width="160"></a> | **MORNING LANE** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/morning-lane/) | [`morning-lane/`](./morning-lane/) |
 | 08 | <a href="https://yoshi-visuals.github.io/shorts/golden-canal/"><img src="golden-canal/ogp.jpg" alt="GOLDEN CANAL" width="160"></a> | **GOLDEN CANAL** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/golden-canal/) | [`golden-canal/`](./golden-canal/) |
 | 09 | <a href="https://yoshi-visuals.github.io/shorts/200-am-matsuda-electric/"><img src="200-am-matsuda-electric/ogp.jpg" alt="2:00 AM, MATSUDA ELECTRIC" width="160"></a> | **2:00 AM, MATSUDA ELECTRIC** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/200-am-matsuda-electric/) | [`200-am-matsuda-electric/`](./200-am-matsuda-electric/) |
+| 10 | <a href="https://yoshi-visuals.github.io/shorts/blue-signal/"><img src="blue-signal/ogp.jpg" alt="BLUE SIGNAL" width="160"></a> | **BLUE SIGNAL** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/blue-signal/) | [`blue-signal/`](./blue-signal/) |
+| 11 | <a href="https://yoshi-visuals.github.io/shorts/harbor-dawn/"><img src="harbor-dawn/ogp.jpg" alt="HARBOR DAWN" width="160"></a> | **HARBOR DAWN** | WebGPU (PC) | [Open](https://yoshi-visuals.github.io/shorts/harbor-dawn/) | [`harbor-dawn/`](./harbor-dawn/) |
+| 12 | <a href="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/"><img src="starfall-over-the-mint-cafe/ogp.jpg" alt="STARFALL OVER THE MINT CAFÉ" width="160"></a> | **STARFALL OVER THE MINT CAFÉ** | WebGL 2 | [Open](https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/) | [`starfall-over-the-mint-cafe/`](./starfall-over-the-mint-cafe/) |
 
 ## Controls
 
@@ -69,6 +72,9 @@ You are welcome to view and try the works in your browser. Redistribution, repos
 | 07 | <a href="https://yoshi-visuals.github.io/shorts/morning-lane/"><img src="morning-lane/ogp.jpg" alt="MORNING LANE" width="160"></a> | **MORNING LANE** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/morning-lane/) | [`morning-lane/`](./morning-lane/) |
 | 08 | <a href="https://yoshi-visuals.github.io/shorts/golden-canal/"><img src="golden-canal/ogp.jpg" alt="GOLDEN CANAL" width="160"></a> | **GOLDEN CANAL** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/golden-canal/) | [`golden-canal/`](./golden-canal/) |
 | 09 | <a href="https://yoshi-visuals.github.io/shorts/200-am-matsuda-electric/"><img src="200-am-matsuda-electric/ogp.jpg" alt="2:00 AM, MATSUDA ELECTRIC" width="160"></a> | **2:00 AM, MATSUDA ELECTRIC** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/200-am-matsuda-electric/) | [`200-am-matsuda-electric/`](./200-am-matsuda-electric/) |
+| 10 | <a href="https://yoshi-visuals.github.io/shorts/blue-signal/"><img src="blue-signal/ogp.jpg" alt="BLUE SIGNAL" width="160"></a> | **BLUE SIGNAL** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/blue-signal/) | [`blue-signal/`](./blue-signal/) |
+| 11 | <a href="https://yoshi-visuals.github.io/shorts/harbor-dawn/"><img src="harbor-dawn/ogp.jpg" alt="HARBOR DAWN" width="160"></a> | **HARBOR DAWN** | WebGPU（PC） | [開く](https://yoshi-visuals.github.io/shorts/harbor-dawn/) | [`harbor-dawn/`](./harbor-dawn/) |
+| 12 | <a href="https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/"><img src="starfall-over-the-mint-cafe/ogp.jpg" alt="STARFALL OVER THE MINT CAFÉ" width="160"></a> | **STARFALL OVER THE MINT CAFÉ** | WebGL 2 | [開く](https://yoshi-visuals.github.io/shorts/starfall-over-the-mint-cafe/) | [`starfall-over-the-mint-cafe/`](./starfall-over-the-mint-cafe/) |
 
 ### 操作
 
